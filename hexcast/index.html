@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexcast case study | Mallikarjun Bhusnoor</title>
+<meta name="description" content="Hexcast forecasts which Los Angeles neighborhoods will reach critical heat, smoke and ER-access risk four weeks ahead, with cited LLM policy briefings.">
+<link rel="canonical" href="https://sanket1009.github.io/hexcast/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hexcast case study | Mallikarjun Bhusnoor">
+<meta property="og:description" content="Hexcast forecasts which Los Angeles neighborhoods will reach critical heat, smoke and ER-access risk four weeks ahead, with cited LLM policy briefings.">
+<meta property="og:url" content="https://sanket1009.github.io/hexcast/">
+<meta property="og:image" content="https://sanket1009.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFBFD}
+a{color:inherit}a:hover{color:#0066CC}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes rise2{from{opacity:0;transform:translateY(48px) scale(0.98)}to{opacity:1;transform:none}}
+.in{animation:rise 800ms cubic-bezier(0.32,0.72,0,1) both}.d1{animation-delay:80ms}.d2{animation-delay:160ms}.d3{animation-delay:240ms}
+.reveal{opacity:0}.reveal.on{opacity:1;animation:rise2 1000ms cubic-bezier(0.22,1,0.36,1) backwards}
+.g3>.reveal:nth-child(3n+2).on{animation-delay:110ms}.g3>.reveal:nth-child(3n).on{animation-delay:220ms}
+.btn{transition:transform 100ms ease-out, box-shadow 160ms ease}.btn:hover{box-shadow:0 0 0 1px rgba(0,0,0,0.14), 0 6px 16px rgba(0,0,0,0.08)}.btn:active{transform:scale(0.97)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.prog{transform:scaleX(0);transform-origin:0 50%}
+@supports (animation-timeline: scroll()){.prog{animation:grow linear both;animation-timeline:scroll(root)}}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1}.in,.reveal.on,.prog{animation:none}.btn{transition:none}}
+
+.vid{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width: 900px){
+  .g3,.rg2,.g2{grid-template-columns:1fr !important}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .g12{display:block !important}
+  .metrics>div>p:first-child{font-size:21px !important}
+  .g12>*{margin-bottom:20px}
+}
+@media (max-width: 720px){
+  section{padding-left:20px !important;padding-right:20px !important}
+  header{padding-left:20px !important;padding-right:20px !important}
+  h1{font-size:56px !important}
+  h2{font-size:40px !important}
+  .headline{width:auto !important;height:auto !important;font-size:24px !important}
+  .ctacard{padding:32px !important}
+  .phototag{left:12px !important}
+  .navbar nav{flex-wrap:nowrap !important;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .navbar nav a{white-space:nowrap}
+  .feat-media{min-height:260px !important}
+}
+</style>
+</head>
+<body>
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #1D1D1F">
+
+<div class="navbar" style="position: sticky; top: 0; z-index: 50; background: rgba(251,251,253,0.8); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 0 rgba(0,0,0,0.06)">
+<div style="max-width: 1100px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<a href="/" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 15px; font-weight: 600"><img loading="lazy" decoding="async" src="/assets/icons/arrow-left-dark.svg" alt="" style="width: 18px; height: 18px">All work</a>
+<nav aria-label="Case study sections" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,0.8); box-shadow: 0 0 0 1px rgba(0,0,0,0.06); font-size: 14px; font-weight: 500">
+<a href="#problem" style="text-decoration: none; padding: 8px 14px; border-radius: 999px">Problem</a>
+<a href="#build" style="text-decoration: none; padding: 8px 14px; border-radius: 999px">How it works</a>
+<a href="#results" style="text-decoration: none; padding: 8px 14px; border-radius: 999px">Results</a>
+<a href="#lessons" style="text-decoration: none; padding: 8px 14px; border-radius: 999px">Lessons</a>
+<a href="#limits" style="text-decoration: none; padding: 8px 14px; border-radius: 999px">Limitations</a>
+</nav>
+</div>
+<div class="prog" aria-hidden="true" style="height: 2px; background: #1D1D1F"></div>
+</div>
+
+<header style="max-width: 1100px; margin: 0 auto; padding: 72px 32px 48px">
+<p class="in" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E6E73; letter-spacing: 0.06em">CASE STUDY · 2026 · SOLO PROJECT</p>
+<h1 class="in d1" style="margin: 16px 0 0; font-size: 88px; line-height: 0.98; letter-spacing: -0.05em; font-weight: 800">Hexcast</h1>
+<p class="in d2" style="margin: 24px 0 0; font-size: 28px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 600; max-width: 860px">Forecasting which Los Angeles neighborhoods will reach critical heat, smoke and ER-access risk four weeks before it happens.</p>
+<p class="in d2" style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #5F5F64; max-width: 820px">An end-to-end geospatial ML and LLM system. Every week it scores all 2,498 census tracts in Los Angeles County, forecasts which will turn critical, and writes cited policy briefings with a RAG pipeline built on ChromaDB, Qwen3 embeddings and Claude Haiku. Two years of weekly data, 105 weeks, run through the same pipeline.</p>
+<div class="in d3" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px">
+<a class="btn" href="https://chbindex-dashboard-6zzxnzg2dq-uc.a.run.app" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px 0 16px; border-radius: 23px; background: #1D1D1F; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600"><img loading="lazy" decoding="async" src="/assets/icons/chart-white.svg" alt="" style="width: 18px; height: 18px">Live dashboard</a>
+<a class="btn" href="https://github.com/sanket1009/hexcast" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px 0 16px; border-radius: 23px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); text-decoration: none; font-size: 15px; font-weight: 600"><img loading="lazy" decoding="async" src="/assets/icons/github.svg" alt="" style="width: 18px; height: 18px">GitHub</a>
+</div>
+</header>
+
+<div class="in d3" style="max-width: 1100px; margin: 0 auto; padding: 0 32px">
+<video class="" src="/assets/video/hexcast-story.mp4" poster="/assets/img/posters/hexcast-story.webp" autoplay muted loop playsinline preload="auto" aria-label="A globe zooms into Los Angeles County, then a 3D map shows compound burden hexagons rising week by week with emergency rooms and city labels, beside a panel of people in critical tracts and the highest-burden neighborhoods"  style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 32px; background: #07080A"></video>
+</div>
+
+<section class="reveal" style="max-width: 1100px; margin: 0 auto; padding: 56px 32px 0">
+<div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="padding: 24px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)"><p style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.03em">0.53</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #5F5F64">PR-AUC for entering CRITICAL in 4 weeks, vs 0.43 for the best simple rule</p></div>
+<div style="padding: 24px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)"><p style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.03em">72%</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #5F5F64">of each week's top 50 flagged tracts did turn CRITICAL</p></div>
+<div style="padding: 24px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)"><p style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.03em">626/626</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #5F5F64">LLM briefings where every number matches the tract data</p></div>
+<div style="padding: 24px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)"><p style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.03em">1.1M</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #5F5F64">people in CRITICAL tracts the week of June 22, 2026</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px">
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/python.svg" alt="" style="width: 17px; height: 17px">Python</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/airflow.svg" alt="" style="width: 17px; height: 17px">Apache Airflow</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/earth-engine.svg" alt="" style="width: 17px; height: 17px">Earth Engine</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><span style="width: 19px; height: 19px; border-radius: 5px; background: #1D1D1F; color: #FFFFFF; font-size: 9px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">KR</span>Kriging</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><span style="width: 19px; height: 19px; border-radius: 5px; background: #1D1D1F; color: #FFFFFF; font-size: 9px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">E2</span>E2SFCA</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/h3.svg" alt="" style="width: 17px; height: 17px">H3</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/scikit-learn.svg" alt="" style="width: 17px; height: 17px">scikit-learn</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><span style="width: 19px; height: 19px; border-radius: 5px; background: #1D1D1F; color: #FFFFFF; font-size: 9px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">XG</span>XGBoost</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><span style="width: 19px; height: 19px; border-radius: 5px; background: #1D1D1F; color: #FFFFFF; font-size: 9px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">LI</span>LightGBM</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/mlflow.svg" alt="" style="width: 17px; height: 17px">MLflow</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/chroma.png" alt="" style="width: 17px; height: 17px">ChromaDB</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/qwen.svg" alt="" style="width: 17px; height: 17px">Qwen3 embeddings</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/claude.svg" alt="" style="width: 17px; height: 17px">Claude Haiku</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/duckdb.svg" alt="" style="width: 17px; height: 17px">DuckDB</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/bigquery.svg" alt="" style="width: 17px; height: 17px">BigQuery</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/fastapi.svg" alt="" style="width: 17px; height: 17px">FastAPI</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/streamlit.svg" alt="" style="width: 17px; height: 17px">Streamlit</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/docker.svg" alt="" style="width: 17px; height: 17px">Docker</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/github-actions.svg" alt="" style="width: 17px; height: 17px">GitHub Actions</span>
+
+<span style="height: 32px; padding: 0 12px 0 7px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #3A3A3E; white-space: nowrap"><img loading="lazy" decoding="async" src="/assets/logos/google-cloud.svg" alt="" style="width: 17px; height: 17px">Cloud Run</span>
+
+</div>
+</section>
+
+<section id="problem" class="reveal g12" style="max-width: 1100px; margin: 0 auto; padding: 120px 32px 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<h2 style="grid-column: span 4; margin: 0; font-size: 44px; line-height: 1.05; letter-spacing: -0.04em">The problem</h2>
+<div style="grid-column: span 8; font-size: 18px; line-height: 1.7; color: #3A3A3E">
+<p style="margin: 0">Heat and smoke are most dangerous where they overlap with poor access to emergency care and vulnerable residents. In Los Angeles County that data lives in separate places: air monitors, satellite heat, hospital lists and Census tables. None of them says which neighborhoods are about to become high risk.</p>
+<p style="margin: 18px 0 0">Hexcast brings them together every week, scores each tract on four factors, forecasts which tracts will turn CRITICAL within four weeks, and writes a short briefing for each high-burden tract that cites county and state guidance.</p>
+</div>
+</section>
+
+<section id="build" style="max-width: 1100px; margin: 0 auto; padding: 120px 32px 0">
+<h2 class="reveal" style="margin: 0; font-size: 44px; line-height: 1.05; letter-spacing: -0.04em">How it works</h2>
+<p class="reveal" style="margin: 14px 0 0; font-size: 18px; line-height: 1.6; color: #5F5F64; max-width: 720px">Six stages, orchestrated by four weekly Airflow DAGs.</p>
+<div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px">
+
+<div class="reveal" style="padding: 28px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E6E73">01</p>
+<h3 style="margin: 10px 0 0; font-size: 21px; letter-spacing: -0.02em">Ingest</h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">PM2.5 from EPA monitors, land surface temperature from Landsat 8 and 9 via Earth Engine, emergency departments from the California Department of Public Health, and Census tracts, ACS indicators and 2020 blocks.</p>
+</div>
+
+<div class="reveal" style="padding: 28px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E6E73">02</p>
+<h3 style="margin: 10px 0 0; font-size: 21px; letter-spacing: -0.02em">Spatial layers</h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">Ordinary Kriging turns about 21 monitors into tract PM2.5. Landsat pixels are water-masked and averaged per tract. E2SFCA on a 336,813-node drive network measures access to emergency care.</p>
+</div>
+
+<div class="reveal" style="padding: 28px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E6E73">03</p>
+<h3 style="margin: 10px 0 0; font-size: 21px; letter-spacing: -0.02em">Index</h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">A signed z-score composite of heat, PM2.5, vulnerability and access. Getis-Ord Gi* finds clusters, and a confidence layer reruns the index 200 times with correlated Kriging error.</p>
+</div>
+
+<div class="reveal" style="padding: 28px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E6E73">04</p>
+<h3 style="margin: 10px 0 0; font-size: 21px; letter-spacing: -0.02em">Forecast</h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">A calibrated logistic regression predicts which tracts enter CRITICAL within 4 weeks, with per-feature reasons. Retraining only promotes a model that beats two simple rules.</p>
+</div>
+
+<div class="reveal" style="padding: 28px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E6E73">05</p>
+<h3 style="margin: 10px 0 0; font-size: 21px; letter-spacing: -0.02em">Briefings</h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">Retrieval over 12 policy documents in ChromaDB with Qwen3 embeddings, then Claude Haiku writes a typed briefing. Any action without a retrieved citation is dropped.</p>
+</div>
+
+<div class="reveal" style="padding: 28px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E6E73">06</p>
+<h3 style="margin: 10px 0 0; font-size: 21px; letter-spacing: -0.02em">Serving</h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">Airflow writes DuckDB, mirrored to BigQuery. A private FastAPI service on Cloud Run feeds the Streamlit dashboard. GitHub Actions deploys with no stored keys.</p>
+</div>
+
+</div>
+<figure class="reveal" style="margin: 32px 0 0; padding: 20px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<img loading="lazy" decoding="async" src="/assets/img/hexcast/pipeline.webp" alt="One week of data stage by stage: air monitors, kriged PM2.5 and heat surfaces, drive time to an ER, compound burden, hot spots, H3 hexagons and the 4-week forecast" style="display: block; width: 100%; border-radius: 14px">
+<figcaption style="margin-top: 14px; font-size: 15px; color: #5F5F64">One week of data, stage by stage, from monitor points to the 4-week forecast.</figcaption>
+</figure>
+<figure class="reveal" style="margin: 16px 0 0; padding: 20px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<img loading="lazy" decoding="async" src="/assets/img/hexcast/systems.webp" alt="System diagram: Airflow, the warehouse, the forecasting model, the LLM briefings, Google Cloud and GitHub Actions in one weekly cycle" style="display: block; width: 100%; border-radius: 14px">
+<figcaption style="margin-top: 14px; font-size: 15px; color: #5F5F64">How Airflow, the warehouse, the model, the briefings and Google Cloud fit together each week.</figcaption>
+</figure>
+</section>
+
+<section id="results" style="max-width: 1100px; margin: 0 auto; padding: 120px 32px 0">
+<h2 class="reveal" style="margin: 0; font-size: 44px; line-height: 1.05; letter-spacing: -0.04em">Results</h2>
+<p class="reveal" style="margin: 14px 0 0; font-size: 18px; line-height: 1.6; color: #5F5F64; max-width: 760px">Every claim comes with how it was checked. Model scores are out of fold on 53,904 tract-weeks, with later weeks and whole spatial blocks held out.</p>
+<div class="reveal" style="margin-top: 32px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); overflow-x: auto">
+
+<div style="display: grid; grid-template-columns: 1.1fr 1.6fr 1.1fr; gap: 24px; padding: 22px 28px; border-top: none; min-width: 760px">
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45">Who carries the burden?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3E">1.1M people (10.9% of the county) live in CRITICAL tracts. Residents of the lowest-income third of tracts are 1.7 times as likely as residents overall to live in one.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E6E73">ACS 2020-2024 income terciles, household and race/ethnicity counts</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.1fr 1.6fr 1.1fr; gap: 24px; padding: 22px 28px; border-top: 1px solid #EDEDF0; min-width: 760px">
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45">Does the index agree with California's own?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3E">Rank correlation 0.67 with CalEnviroScreen; 78% of CRITICAL tracts are in its top quarter.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E6E73">Weights were not tuned to match it</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.1fr 1.6fr 1.1fr; gap: 24px; padding: 22px 28px; border-top: 1px solid #EDEDF0; min-width: 760px">
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45">Can it see trouble coming?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3E">PR-AUC 0.53 for entering CRITICAL within 4 weeks, against 0.43 for the best simple rule and 0.08 for random. In each week's top 50, 72% did turn CRITICAL.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E6E73">Out of fold on 53,904 tract-weeks, later weeks and spatial blocks held out</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.1fr 1.6fr 1.1fr; gap: 24px; padding: 22px 28px; border-top: 1px solid #EDEDF0; min-width: 760px">
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45">Can the forecast be added up?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3E">Brier 0.051 (0.074 for the base rate), expected calibration error 0.006.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E6E73">Calibration by decile</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.1fr 1.6fr 1.1fr; gap: 24px; padding: 22px 28px; border-top: 1px solid #EDEDF0; min-width: 760px">
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45">How good is the PM2.5 surface?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3E">Leave-one-out MAE median 1.38 µg/m³ across 105 weeks, about 21 monitors a week.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E6E73">Variogram refit in every fold</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.1fr 1.6fr 1.1fr; gap: 24px; padding: 22px 28px; border-top: 1px solid #EDEDF0; min-width: 760px">
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45">Do the briefings stick to the data?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3E">626 of 626 briefings: every number matches the tract data and urgency matches the class. Median reading grade 10.2.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E6E73">Code-based checks, no model calls</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.1fr 1.6fr 1.1fr; gap: 24px; padding: 22px 28px; border-top: 1px solid #EDEDF0; min-width: 760px">
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45">Does retrieval find the right policy pages?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3E">Recall@3 0.38, MRR 0.70, every off-topic question rejected.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E6E73">Hand-labeled gold set, used to choose the Qwen3 embedding model</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.1fr 1.6fr 1.1fr; gap: 24px; padding: 22px 28px; border-top: 1px solid #EDEDF0; min-width: 760px">
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45">Can a planted excerpt hijack a briefing?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3E">10 of 10 prompt injections ignored; 4 of 5 unsafe planted excerpts left out.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E6E73">30 live calls to Claude Haiku</p>
+</div>
+
+</div>
+<p class="reveal" style="margin: 20px 0 0; padding: 20px 24px; background: #F5F5F7; border-radius: 18px; font-size: 15px; line-height: 1.6; color: #3A3A3E">What did not work is reported too. An LLM judge did not agree well enough with my own labels on 20 briefings (weighted kappa under 0.61), so judge scores are not used as evidence.</p>
+<div class="rg2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px">
+<figure class="reveal" style="margin: 0; padding: 20px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<img loading="lazy" decoding="async" src="/assets/img/hexcast/ml-results.webp" alt="Model comparison, gain over baselines and calibration plot" style="display: block; width: 100%; border-radius: 12px">
+<figcaption style="margin-top: 14px; font-size: 15px; line-height: 1.55; color: #5F5F64"><strong style="color: #1D1D1F; font-weight: 600">The model.</strong> A tuned logistic regression beat XGBoost and LightGBM, so the simpler model ships. Calibration error 0.006.</figcaption>
+</figure>
+<figure class="reveal" style="margin: 0; padding: 20px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<img loading="lazy" decoding="async" src="/assets/img/hexcast/overview.webp" alt="Dashboard overview with KPI boxes, burden map on an H3 grid and the tract table" style="display: block; width: 100%; border-radius: 12px">
+<figcaption style="margin-top: 14px; font-size: 15px; line-height: 1.55; color: #5F5F64"><strong style="color: #1D1D1F; font-weight: 600">The dashboard.</strong> H3 hexagons drawn only where people live. Every view is stored in the URL, so it can be shared as a link.</figcaption>
+</figure>
+<figure class="reveal" style="margin: 0; padding: 20px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<img loading="lazy" decoding="async" src="/assets/img/hexcast/tract-panel.webp" alt="Tract panel with class, 90% range, confidence, component bars and 105-week trend" style="display: block; width: 100%; border-radius: 12px">
+<figcaption style="margin-top: 14px; font-size: 15px; line-height: 1.55; color: #5F5F64"><strong style="color: #1D1D1F; font-weight: 600">Tract panel.</strong> Burden with its 90% range, how often it is CRITICAL across 200 plausible versions, and every week since June 2024.</figcaption>
+</figure>
+<figure class="reveal" style="margin: 0; padding: 20px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<img loading="lazy" decoding="async" src="/assets/img/hexcast/watchlist.webp" alt="Watch list of tracts most likely to turn critical within 4 weeks with reasons" style="display: block; width: 100%; border-radius: 12px">
+<figcaption style="margin-top: 14px; font-size: 15px; line-height: 1.55; color: #5F5F64"><strong style="color: #1D1D1F; font-weight: 600">Watch list.</strong> Tracts most likely to turn CRITICAL within 4 weeks, with the model's reasons and confidence.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="lessons" style="max-width: 1100px; margin: 0 auto; padding: 120px 32px 0">
+<h2 class="reveal" style="margin: 0; font-size: 44px; line-height: 1.05; letter-spacing: -0.04em">What went wrong and what changed</h2>
+<p class="reveal" style="margin: 14px 0 0; font-size: 18px; line-height: 1.6; color: #5F5F64; max-width: 720px">Each of these changed the code.</p>
+<div class="g3" class="rg2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px">
+
+<div class="reveal" style="padding: 26px 28px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<h3 style="margin: 0; font-size: 18px; letter-spacing: -0.015em">PCA pointed the wrong way</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">Spatial PCA put emergency care access on the burden side, so tracts with no ER within 30 minutes scored LOW. The index became a signed composite with a check that fails if burden rises with access.</p>
+</div>
+
+<div class="reveal" style="padding: 26px 28px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<h3 style="margin: 0; font-size: 18px; letter-spacing: -0.015em">Ocean pixels in the heat layer</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">39 coastal tracts read about 14 °C too cool until water was masked.</p>
+</div>
+
+<div class="reveal" style="padding: 26px 28px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<h3 style="margin: 0; font-size: 18px; letter-spacing: -0.015em">Overfit Kriging</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">A zero nugget gave a perfect fit at every monitor and a misleading error. The nugget now has a floor from weekly sampling noise.</p>
+</div>
+
+<div class="reveal" style="padding: 26px 28px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<h3 style="margin: 0; font-size: 18px; letter-spacing: -0.015em">A false emergency-care desert</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">One tract snapped to a road segment that could not reach the rest of the network.</p>
+</div>
+
+<div class="reveal" style="padding: 26px 28px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<h3 style="margin: 0; font-size: 18px; letter-spacing: -0.015em">Backfill scored out of order</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">Airflow ran 30 of 105 weeks out of order, so their 4-week PM2.5 windows were short. A guard now raises when a week is missing; the rescore changed 6.5% of year-one CRITICAL tract-weeks.</p>
+</div>
+
+<div class="reveal" style="padding: 26px 28px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<h3 style="margin: 0; font-size: 18px; letter-spacing: -0.015em">Confidence that said everything could flip</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">Independent Kriging errors said 98% of tracts could change class. Sampling the full spatial error covariance gave a believable answer.</p>
+</div>
+
+<div class="reveal" style="padding: 26px 28px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+<h3 style="margin: 0; font-size: 18px; letter-spacing: -0.015em">Briefings narrating the pipeline</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5F5F64">An early prompt made 24 of 25 briefings explain how their urgency was set. The prompt and an automated check now prevent it.</p>
+</div>
+
+</div>
+</section>
+
+<section id="limits" class="reveal g12" style="max-width: 1100px; margin: 0 auto; padding: 120px 32px 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<h2 style="grid-column: span 4; margin: 0; font-size: 44px; line-height: 1.05; letter-spacing: -0.04em">Limitations</h2>
+<ul style="grid-column: span 8; margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.7; color: #3A3A3E">
+<li style="margin-bottom: 10px">Kriging uses distance only, so it misses terrain barriers near Lancaster, Thousand Oaks and Simi Valley.</li><li style="margin-bottom: 10px">Drive times are free-flow, so they understate real trips and overstate access near downtown freeway hubs.</li><li style="margin-bottom: 10px">Heat is a 32-day Landsat composite, not a single week. Cloudy weeks reuse the last good week.</li><li style="margin-bottom: 10px">Regulatory PM2.5 arrives about 4 months late, so the newest weeks are not real time.</li><li style="margin-bottom: 10px">Briefings know only what 12 policy documents say, so many tracts get similar actions.</li><li style="margin-bottom: 10px">Model reasons are the logistic regression's arithmetic, not causes.</li><li style="margin-bottom: 10px">The forecast catches fewer entrants in the highest-income third of tracts, where entering CRITICAL is much rarer.</li><li style="margin-bottom: 10px">One county so far. The configuration is per city, and a Chicago config exists but has not been run.</li>
+</ul>
+</section>
+
+<section class="reveal" style="max-width: 1100px; margin: 0 auto; padding: 120px 32px 96px">
+<div style="padding: 56px; background: #0E0E10; color: #F5F5F7; border-radius: 36px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center">
+<div style="max-width: 560px">
+<h2 style="margin: 0; font-size: 36px; letter-spacing: -0.03em">See it running</h2>
+<p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: #A1A1A6">The dashboard is live, and the repository has the methods, model comparison, evals and every decision in detail.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a class="btn" href="https://chbindex-dashboard-6zzxnzg2dq-uc.a.run.app" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px 0 16px; border-radius: 23px; background: #FFFFFF; color: #1D1D1F; text-decoration: none; font-size: 15px; font-weight: 600"><img loading="lazy" decoding="async" src="/assets/icons/chart-dark.svg" alt="" style="width: 18px; height: 18px">Live dashboard</a>
+<a class="btn" href="https://github.com/sanket1009/hexcast" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px 0 16px; border-radius: 23px; background: #2C2C2E; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">GitHub repository</a>
+<a class="btn" href="/" style="display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 23px; background: #2C2C2E; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Back to all work</a>
+</div>
+</div>
+</section>
+</div>
+
+<script>
+(function(){
+  var rv = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');rv.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){rv.observe(el);});
+  var links = document.querySelectorAll('a.navlink');
+  function setActive(id){links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.style.background=on?'#E8E8ED':'transparent';a.style.color=on?'#000000':'#3A3A3E';a.style.fontWeight=on?'600':'500';a.setAttribute('aria-current',on?'true':'false');});}
+  if(links.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});},{rootMargin:'-35% 0px -60% 0px'});
+    ['top','work','experience','skills','education','publications','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}
+  var vids = document.querySelectorAll('video.lazyv');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vo = new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+    if(e.isIntersecting){if(!v.dataset.loaded){v.src=v.dataset.src;v.dataset.loaded='1';}if(!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+    else{v.pause();}});},{rootMargin:'200px 0px'});
+  vids.forEach(function(v){vo.observe(v);});
+})();
+</script>
+</body>
+</html>
