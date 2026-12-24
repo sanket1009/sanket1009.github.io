@@ -49,7 +49,7 @@ a{color:inherit}a:hover{color:#0066CC}
   .phototag{left:12px !important}
   .navbar nav{flex-wrap:nowrap !important;overflow-x:auto;max-width:100%;scrollbar-width:none}
   .navbar nav a{white-space:nowrap}
-  .feat-media{min-height:260px !important}
+  .feat-media{min-height:0 !important;aspect-ratio:4/5;flex-basis:auto !important}
 }
 </style>
 </head>
@@ -349,7 +349,11 @@ a{color:inherit}a:hover{color:#0066CC}
   var vids = document.querySelectorAll('video.lazyv');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var vo = new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
-    if(e.isIntersecting){if(!v.dataset.loaded){v.src=v.dataset.src;v.dataset.loaded='1';}if(!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+    if(e.isIntersecting){if(!v.dataset.loaded){v.dataset.loaded='1';
+      if(v.dataset.intro){var sm=window.matchMedia('(max-width: 720px)').matches?'-sm':'';var lp=v.dataset.loop+sm+'.mp4';
+        if(reduce){v.src=lp;v.loop=true;}else{v.src=v.dataset.intro+sm+'.mp4';v.addEventListener('ended',function(){v.src=lp;v.loop=true;var q=v.play();if(q&&q.catch)q.catch(function(){});},{once:true});}}
+      else{v.src=v.dataset.src;}}
+      if(!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
     else{v.pause();}});},{rootMargin:'200px 0px'});
   vids.forEach(function(v){vo.observe(v);});
 })();
